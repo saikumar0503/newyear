@@ -1,0 +1,425 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10090c">
+<title>Saikumar ♥ Madhavi — New Year 2027</title>
+
+<style>
+:root{--bg:#10090d;--panel:#1d1118;--gold:#e1bd79;--rose:#d75b75;--cream:#fff0e7;--muted:#c7adb5}
+*{box-sizing:border-box}
+html,body{width:100%;overflow-x:hidden}
+body{margin:0;background:radial-gradient(ellipse at top,#321522 0,#10090d 55%);color:var(--cream);font-family:Georgia,serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.hide{display:none!important}
+
+#gate,#questionGate,#welcome,#surpriseGate,#finalGreeting{min-height:100vh;display:grid;place-items:center;padding:22px;text-align:center}
+.gatebox{width:min(440px,100%);padding:38px 25px;border:1px solid #b48b56;border-radius:24px;background:#160c12;box-shadow:0 20px 70px #0009}
+.eyebrow{font:11px Arial;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+h1{font-weight:normal;font-size:clamp(42px,10vw,70px);line-height:1.03;margin:18px 0}
+.gold{color:var(--gold)}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #76513e;background:#25141c;color:white;text-align:center;font-size:16px;margin:14px 0}
+.btn{border:1px solid #d2a86b;border-radius:999px;padding:12px 21px;color:#fff;background:linear-gradient(120deg,#a62c49,#651629);box-shadow:0 7px 24px #7e1d3c55}
+.btn:disabled{opacity:.6;cursor:default}
+.err{min-height:20px;color:#ff9baa;font:13px Arial}
+
+header{padding:42px 20px 30px;text-align:center;border-bottom:1px solid #a77c4b55}
+.brand{font-size:clamp(36px,8vw,66px);margin:10px 0}
+.tag{color:var(--muted);font-style:italic;font-size:18px}
+
+.preview-tools{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:15px 10px 0}
+.preview-label{font:11px Arial;color:var(--muted);letter-spacing:.08em}
+.preview-btn{border:1px solid #987044;border-radius:999px;background:#26121c;color:var(--gold);padding:9px 13px;font:12px Arial}
+.preview-btn.active{background:#70402f;color:white;border-color:var(--gold)}
+
+#app.preview-mobile{max-width:430px;margin:0 auto;min-height:100vh;border-left:1px solid #9e744b55;border-right:1px solid #9e744b55;box-shadow:0 0 35px #0008}
+#app.preview-mobile .menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app.preview-mobile header{padding-top:28px}
+#app.preview-mobile .tile{min-height:112px}
+
+.menu{max-width:900px;margin:0 auto;padding:22px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.tile{min-height:126px;border:1px solid #9e744b80;border-radius:16px;background:linear-gradient(145deg,#29141e,#160d13);color:var(--cream);padding:18px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.tile:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 30px #0006}
+.tile .emoji{font-size:30px}
+.tile strong{font-size:17px;font-weight:normal;color:var(--gold)}
+.tile small{font:11px Arial;color:var(--muted)}
+
+#panel{max-width:1000px;margin:10px auto 55px;padding:0 16px}
+.panelcard{position:relative;border:1px solid #a77c4b77;border-radius:20px;background:linear-gradient(145deg,#21121a,#140c11);padding:clamp(22px,5vw,44px);min-height:55vh;box-shadow:0 20px 50px #0005}
+.back{background:transparent;border:1px solid #987044;border-radius:999px;color:var(--gold);padding:9px 15px;font:12px Arial;letter-spacing:.08em}
+.panelhead{text-align:center;margin:12px 0 30px}
+.panelhead small{color:var(--gold);font:11px Arial;letter-spacing:.22em;text-transform:uppercase}
+.panelhead h2{font-size:clamp(32px,7vw,52px);font-weight:normal;margin:7px 0}
+.panelhead p{color:var(--muted);margin:0}
+.letter{max-width:720px;margin:auto;text-align:center;font-size:19px;line-height:1.9}
+.letter p{margin:15px 0}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.item{background:#291720;border:1px solid #9e744b66;border-radius:13px;overflow:hidden}
+.item img{width:100%;height:245px;object-fit:cover;display:block;background:#120b10}
+.item video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block;background:#000;max-width:100%}
+.item p{padding:0 13px 12px;color:var(--gold);margin:10px 0}
+.placeholder{height:245px;display:grid;place-items:center;text-align:center;padding:18px;background:linear-gradient(135deg,#381b2a,#170e14);color:#d9bdc4;font:13px Arial}
+
+.timeline{max-width:680px;margin:auto;border-left:1px solid var(--gold);padding-left:24px}
+.event{margin:0 0 25px;position:relative}
+.event:before{content:"";position:absolute;left:-30px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.event h3{color:var(--gold);font-weight:normal;margin:0}
+.event p{color:var(--muted);margin:5px 0}
+
+.greeting{text-align:center;position:relative;overflow:hidden;min-height:420px;display:grid;place-items:center;background:radial-gradient(ellipse,#532034 0,#1a0d15 65%,#130a10);border:1px solid #d7ae6d;border-radius:18px;padding:30px 18px}
+.greeting h2{font-size:clamp(40px,9vw,78px);line-height:1.05;margin:15px 0;color:#ffe7b9;text-shadow:0 0 24px #ffb7c8}
+.greeting .bigheart{font-size:48px;animation:pulse 1.2s infinite}
+.greeting p{font-size:20px;color:#f4dce0}
+.spark{position:absolute;pointer-events:none;animation:burst 2.5s ease-out infinite;opacity:0;font-size:25px}
+.spark:nth-child(1){left:8%;top:14%;animation-delay:.1s}
+.spark:nth-child(2){right:12%;top:18%;animation-delay:.7s}
+.spark:nth-child(3){left:20%;bottom:15%;animation-delay:1.2s}
+.spark:nth-child(4){right:18%;bottom:12%;animation-delay:1.8s}
+.spark:nth-child(5){left:50%;top:7%;animation-delay:1.4s}
+
+@keyframes burst{0%{transform:scale(.2) translateY(20px);opacity:0}35%{opacity:1}100%{transform:scale(1.5) translateY(-35px);opacity:0}}
+@keyframes pulse{50%{transform:scale(1.2)}}
+
+footer{text-align:center;color:#a98f99;padding:25px;font:12px Arial;border-top:1px solid #a77c4b44}
+.music{position:fixed;right:14px;bottom:14px;z-index:100;background:#26121c;border:1px solid var(--gold);border-radius:999px;padding:11px 15px;color:var(--gold);font:12px Arial;max-width:calc(100vw - 28px)}
+
+#fireworks{position:fixed;inset:0;z-index:99;pointer-events:none;overflow:hidden}
+.rocket{position:absolute;bottom:-35px;width:5px;height:34px;border-radius:50%;background:linear-gradient(#fff,#ffcf69,#ed4778);box-shadow:0 0 16px #ff9a60;animation:launch 1.15s ease-out forwards}
+@keyframes launch{to{transform:translateY(-75vh);opacity:.15}}
+.blast{position:absolute;width:12px;height:12px;border-radius:50%;animation:blast 1.5s ease-out forwards}
+@keyframes blast{0%{transform:scale(.2);opacity:1}100%{transform:scale(12);opacity:0;box-shadow:0 -25px #ffcf69,25px 0 #ff6b9c,0 25px #fff,-25px 0 #ffb347,18px 18px #ffcf69,-18px -18px #ff6b9c,18px -18px #fff,-18px 18px #ffb347}}
+.floating-heart{position:fixed;bottom:-40px;z-index:98;pointer-events:none;animation:floatHeart 5s linear forwards}
+@keyframes floatHeart{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+
+.surprise-box{background:radial-gradient(ellipse,#512039,#160c12 70%);border:1px solid var(--gold);border-radius:24px;padding:42px 25px;width:min(520px,100%);box-shadow:0 20px 80px #0009}
+.surprise-box h1{color:#ffe7b9;text-shadow:0 0 24px #ffb7c8}
+.bigheart{font-size:54px;animation:pulse 1.2s infinite}
+
+@media(max-width:520px){
+.menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{min-height:112px}
+.item img,.placeholder{height:205px}
+.item video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.surprise-box{padding:32px 18px}
+.preview-tools{gap:6px}
+.preview-btn{padding:8px 10px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="gate">
+<div class="gatebox">
+<div class="eyebrow">A private little world</div>
+<h1>Our Story <span class="gold">♡</span></h1>
+<p>Saikumar <span class="gold">&</span> Madhavi<br>Enter our secret password to begin.</p>
+<form id="unlock">
+<input id="pw" type="password" placeholder="Our secret password" autocomplete="current-password">
+<button class="btn">Unlock our memories ♥</button>
+<div class="err" id="err"></div>
+</form>
+<small style="color:#927b83;font:11px Arial">A New Year keepsake · 2027</small>
+</div>
+</div>
+
+<div id="questionGate" class="hide">
+<div class="gatebox">
+<div class="eyebrow">One more little secret</div>
+<h1>Just for <span class="gold">you</span> ♡</h1>
+<p id="secretQuestionText"></p>
+<form id="secretUnlock">
+<input id="secretAnswer" type="text" placeholder="Your answer" autocomplete="off">
+<button class="btn">Unlock the surprise ♥</button>
+<div class="err" id="secretErr"></div>
+</form>
+</div>
+</div>
+
+<div id="welcome" class="hide">
+<div class="surprise-box">
+<div class="eyebrow">You did it, Madhavi!</div>
+<div class="bigheart">❤️</div>
+<h1>Great Madhu!</h1>
+<p>You answered correctly! Let the first celebration begin. 🎆</p>
+<p>One little step closer to our memories. 💕</p>
+<button class="btn" id="enterWorld">Enter Our Memories ♡</button>
+</div>
+</div>
+
+<div id="surpriseGate" class="hide">
+<div class="surprise-box">
+<div class="eyebrow">Before we open our memories...</div>
+<div class="bigheart">🎁</div>
+<h1>A Surprise Is Waiting for You!</h1>
+<p>There is one more special moment prepared just for you, Madhu.</p>
+<p class="gold">If you want to see it, click the button below. ❤️</p>
+<button class="btn" id="clickSurprise">Click Me ❤️</button>
+</div>
+</div>
+
+<div id="finalGreeting" class="hide">
+<div class="surprise-box">
+<div class="eyebrow">A thousand wishes, all for you</div>
+<div class="bigheart">❤️ 🎆 ❤️</div>
+<h1>Happy New Year<br>2027, Potti!</h1>
+<p>May this New Year bring you endless happiness, good health, sweet smiles, success and everything your heart wishes for.</p>
+<p class="gold">May every new day bring us closer and give us more reasons to smile, laugh and create beautiful memories together. With all my love — Saikumar. 💕</p>
+<hr style="border:0;border-top:1px solid #a77c4b77;margin:28px 0">
+<div class="eyebrow">And now, one more little moment...</div>
+<h2 style="font-weight:normal;color:#ffe7b9;font-size:clamp(27px,6vw,40px);margin:14px 0">A Surprise Is Waiting for You! 🎁</h2>
+<p>If you want to see your special surprise, click the button below. ❤️</p>
+<button class="btn" id="finalClickSurprise">Click Me ❤️</button>
+<p id="finalSurpriseMessage" class="gold hide">Surprise! Here's to a beautiful 2027 together. 🎆💕</p>
+<button class="btn hide" id="exploreMemories" style="margin-top:15px">Enter Our Memories ✨</button>
+</div>
+</div>
+
+<div id="fireworks"></div>
+
+<div id="app" class="hide">
+
+<div class="preview-tools" aria-label="Preview layout">
+<span class="preview-label">VIEW PREVIEW</span>
+<button class="preview-btn active" id="desktopView" type="button" aria-pressed="true">💻 PC View</button>
+<button class="preview-btn" id="mobileView" type="button" aria-pressed="false">📱 Mobile View</button>
+</div>
+
+<header>
+<div class="eyebrow">A thousand moments · one favourite person</div>
+<div class="brand">Saikumar <span class="gold">&</span> Madhavi ♡</div>
+<div class="tag">Welcome to our little universe</div>
+</header>
+
+<main>
+<div id="home">
+<div class="menu">
+<button class="tile" data-page="letter"><span class="emoji">💌</span><strong>Love Letter</strong><small>A message from my heart</small></button>
+<button class="tile" data-page="photos"><span class="emoji">📸</span><strong>Our Photos</strong><small>Little pieces of forever</small></button>
+<button class="tile" data-page="videos"><span class="emoji">🎬</span><strong>Our Videos</strong><small>Press play on memories</small></button>
+<button class="tile" data-page="timeline"><span class="emoji">🕰️</span><strong>Our Journey</strong><small>Moments along the way</small></button>
+<button class="tile" data-page="greeting"><span class="emoji">🎆</span><strong>New Year Greeting</strong><small>Tap for a surprise!</small></button>
+<button class="tile" data-page="promise"><span class="emoji">❤️</span><strong>My Promise</strong><small>A little wish for us</small></button>
+</div>
+<footer>Choose a memory to open its own page · Made with love ❤️</footer>
+</div>
+
+<div id="panel" class="hide">
+<div class="panelcard">
+<button class="back" id="back">← BACK TO OUR WORLD</button>
+<div id="pagecontent"></div>
+</div>
+</div>
+</main>
+
+<footer>Saikumar ♡ Madhavi · New Year 2027</footer>
+
+<button class="music" id="musicBtn">♡ For more love & feeling — tap to play our song ♫</button>
+
+<audio id="song" loop preload="metadata">
+<source src="assets/audio/our-song.mpeg" type="audio/mpeg">
+</audio>
+</div>
+
+<script>
+const SITE_PASSWORD="Saimadhu7032";
+const SECRET_QUESTION="What is the name of the person who loves you the most?";
+const SECRET_ANSWER="Sai";
+
+const gate=document.getElementById('gate');
+const questionGate=document.getElementById('questionGate');
+const welcome=document.getElementById('welcome');
+const surpriseGate=document.getElementById('surpriseGate');
+const finalGreeting=document.getElementById('finalGreeting');
+const app=document.getElementById('app');
+const fireworks=document.getElementById('fireworks');
+
+document.getElementById('secretQuestionText').textContent=SECRET_QUESTION;
+
+document.getElementById('unlock').addEventListener('submit',e=>{
+e.preventDefault();
+if(document.getElementById('pw').value===SITE_PASSWORD){
+gate.classList.add('hide');
+questionGate.classList.remove('hide');
+}
+else{
+document.getElementById('err').textContent='Not quite! Try our secret password ❤️';
+}
+});
+
+document.getElementById('secretUnlock').addEventListener('submit',e=>{
+e.preventDefault();
+const answer=document.getElementById('secretAnswer').value.trim().toLowerCase();
+if(answer===SECRET_ANSWER.toLowerCase()){
+questionGate.classList.add('hide');
+welcome.classList.remove('hide');
+launchFireworks(6500);
+startHearts();
+}
+else{
+document.getElementById('secretErr').textContent='Not quite, Madhavi! Try again ❤️';
+}
+});
+
+document.getElementById('enterWorld').addEventListener('click',()=>{
+welcome.classList.add('hide');
+surpriseGate.classList.remove('hide');
+window.scrollTo({top:0,behavior:'smooth'});
+});
+
+document.getElementById('clickSurprise').addEventListener('click',()=>{
+surpriseGate.classList.add('hide');
+finalGreeting.classList.remove('hide');
+launchFireworks(9000);
+startHearts();
+});
+
+document.getElementById('finalClickSurprise').addEventListener('click',()=>{
+launchFireworks(6500);
+startHearts();
+document.getElementById('finalSurpriseMessage').classList.remove('hide');
+document.getElementById('exploreMemories').classList.remove('hide');
+document.getElementById('finalClickSurprise').disabled=true;
+document.getElementById('finalClickSurprise').textContent='Surprise Unlocked ❤️';
+});
+
+document.getElementById('exploreMemories').addEventListener('click',()=>{
+finalGreeting.classList.add('hide');
+app.classList.remove('hide');
+window.scrollTo({top:0,behavior:'smooth'});
+});
+
+function launchFireworks(duration=7000){
+const started=Date.now();
+const timer=setInterval(()=>{
+const x=8+Math.random()*84;
+const rocket=document.createElement('span');
+rocket.className='rocket';
+rocket.style.left=x+'%';
+fireworks.appendChild(rocket);
+
+setTimeout(()=>{
+const blast=document.createElement('span');
+blast.className='blast';
+blast.style.left=x+'%';
+blast.style.top=(12+Math.random()*48)+'%';
+blast.style.background=['#ffcf69','#ff6b9c','#fff','#ffb347'][Math.floor(Math.random()*4)];
+fireworks.appendChild(blast);
+setTimeout(()=>blast.remove(),1600);
+rocket.remove();
+},850);
+
+if(Date.now()-started>duration)clearInterval(timer);
+},280);
+}
+
+let heartTimer;
+function startHearts(){
+if(heartTimer)return;
+heartTimer=setInterval(()=>{
+const h=document.createElement('span');
+h.className='floating-heart';
+h.textContent=['❤️','💕','💖','💗','💘','🌹','✨'][Math.floor(Math.random()*7)];
+h.style.left=Math.random()*95+'%';
+h.style.fontSize=(18+Math.random()*25)+'px';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5100);
+},500);
+}
+
+const pages={
+
+letter:`<div class="panelhead"><small>From my heart</small><h2>My dearest Madhu 💌</h2><p>A little letter for the person who makes my world more beautiful.</p></div><div class="letter"><p>My dear Potti, sometimes I may not find the perfect words to explain what you mean to me, but I hope you always feel how special you are in my life.</p><p>Every conversation, every smile, every silly moment and every little thing we share has a place in my heart. Even the simplest moments become beautiful when they are connected to you.</p><p>Thank you for being someone I can care about, laugh with, learn from and make lovely memories with. Your happiness matters to me, and I always wish to see you smiling.</p><p>I don't know exactly what every tomorrow will bring, but I look forward to the little surprises, new experiences and memories that are still waiting for us.</p><p>Whenever life feels busy or difficult, I hope we remember to be patient with each other, speak honestly and never forget the warmth that brought us close.</p><p class="gold">You are not just a part of my favourite memories; you are someone I hope to make many more memories with. ❤️</p><p>With all my love,<br><span class="gold">Saikumar ♡</span></p></div>`,
+
+photos:`<div class="panelhead"><small>Little pieces of forever</small><h2>Our Photo Gallery 📸</h2><p>Eleven beautiful memories, kept forever. ❤️</p></div><div class="grid">${Array.from({length:11},(_,i)=>i+1).map(n=>`<article class="item"><img src="assets/photos/memory-${String(n).padStart(2,'0')}.jpeg" alt="Memory ${n}" onerror="this.outerHTML='<div class=\\'placeholder\\'>Add photo<br><b>memory-${String(n).padStart(2,'0')}.jpeg</b></div>'"><p>Memory ${n} · A moment to keep ❤️</p></article>`).join('')}</div>`,
+
+videos:`<div class="panelhead"><small>Press play on a memory</small><h2>Our Videos 🎬</h2><p>Every little clip tells a story.</p></div><div class="grid">${[1,2,3,4,5].map(n=>`<article class="item"><video controls playsinline preload="metadata"><source src="assets/videos/memory-video-0${n}.mp4" type="video/mp4"></video><p>Our video memory ${n}</p></article>`).join('')}</div>`,
+
+timeline:`<div class="panelhead"><small>Our journey</small><h2>Our Story, Our Little World 🕰️</h2><p>No dates needed — just the moments and feelings that make our story ours.</p></div><div class="timeline"><div class="event"><h3>Somehow, our paths crossed ✨</h3><p>And a new little chapter began. I may not remember every detail perfectly, but I am thankful that our story brought you into my life.</p></div><div class="event"><h3>Getting to know you 💗</h3><p>Every conversation gave me another reason to smile. Little by little, the ordinary became special, simply because I got to share it with you.</p></div><div class="event"><h3>The smiles we collected 😊</h3><p>From silly talks to sweet moments, each memory has its own place in my heart. These are the little things I never want to take for granted.</p></div><div class="event"><h3>Learning and understanding each other 🌷</h3><p>Every bond grows through patience, care and understanding. I hope we keep learning about each other and becoming better together.</p></div><div class="event"><h3>Our story is still being written 📖</h3><p>There is no need to know every date or what comes next. I am happy to look forward, one beautiful moment at a time, with more laughter and memories waiting for us.</p></div><div class="event"><h3>More chapters ahead ❤️</h3><p>Here is to the little adventures, unexpected surprises and countless reasons to smile that are still waiting in our journey.</p></div></div>`,
+
+greeting:`<div class="panelhead"><small>A little surprise just for you</small><h2>Open your New Year card 🎁</h2><p>Let the celebration begin!</p></div><div class="greeting"><span class="spark">💖</span><span class="spark">✨</span><span class="spark">🎇</span><span class="spark">💕</span><span class="spark">🌹</span><div><div class="bigheart">❤️</div><div class="eyebrow">With love, from Saikumar</div><h2>Happy New Year<br>2027, Madhu!</h2><p>May your year sparkle with happiness,<br>love, laughter and beautiful surprises.</p><p>May every morning bring you hope, every day give you a reason to smile, and every dream find its way a little closer.</p><p>May you be blessed with good health, peace of mind, success in everything you do and people who make your heart feel safe and happy.</p><p style="font-size:30px">🎆 💕 🥂 🌹 ✨</p><p class="gold">Here's to more memories, more smiles, more adventures and more beautiful moments together. Whatever this year holds, I am wishing you the very best — always.</p><button class="btn" onclick="celebrate()">Make a wish ✨</button><div id="wish" style="margin-top:15px;color:#ffe6ae"></div></div></div>`,
+
+promise:`<div class="panelhead"><small>From today and through every tomorrow</small><h2>My Promise to You ❤️</h2><p>Not just beautiful words — little things I want to keep showing you.</p></div><div class="letter"><p>I cannot promise that every day will be perfect, but I promise to keep learning, listening, understanding and caring, even when things are not easy.</p><p>I promise to respect your feelings, value your thoughts and give you space to be yourself. I will try to understand before I react and choose kindness whenever I can.</p><p>I promise to encourage your dreams, celebrate your achievements and remind you that you are capable of wonderful things. I want to see you grow, shine and be happy.</p><p>I promise that when we disagree, I will try to talk things through with patience instead of letting silence or misunderstandings come between us.</p><p>I will treasure the little moments — our conversations, laughter, jokes and memories — because I know that these small things are what make a bond meaningful.</p><p>I cannot predict the future, but I can promise to make an honest effort, to be there with care and to keep choosing respect, trust and understanding.</p><p class="gold" style="font-size:25px">One heart, countless memories, and many beautiful chapters still to come. ♡</p><p>Always cheering for you,<br><span class="gold">Saikumar</span></p></div>`
+};
+
+const home=document.getElementById('home');
+const panel=document.getElementById('panel');
+const pagecontent=document.getElementById('pagecontent');
+const back=document.getElementById('back');
+
+function openPage(key){
+home.classList.add('hide');
+panel.classList.remove('hide');
+pagecontent.innerHTML=pages[key];
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.querySelectorAll('[data-page]').forEach(b=>{
+b.addEventListener('click',()=>openPage(b.dataset.page));
+});
+
+back.addEventListener('click',()=>{
+panel.classList.add('hide');
+home.classList.remove('hide');
+window.scrollTo({top:0,behavior:'smooth'});
+});
+
+function celebrate(){
+const w=document.getElementById('wish');
+w.textContent='✨ May every beautiful wish in your heart come true, Madhu! 💖🎆';
+for(let i=0;i<18;i++){
+const s=document.createElement('span');
+s.textContent=['✨','💖','💕','🎆','🌹'][i%5];
+s.style.cssText=`position:fixed;left:${Math.random()*95}%;top:${Math.random()*75}%;font-size:${20+Math.random()*22}px;z-index:20;pointer-events:none;animation:burst 2s ease-out forwards`;
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),2100);
+}
+}
+
+/* PC AND MOBILE PREVIEW */
+const desktopView=document.getElementById('desktopView');
+const mobileView=document.getElementById('mobileView');
+
+function setPreview(mode){
+const isMobile=mode==='mobile';
+document.body.classList.toggle('preview-mobile',false);
+app.classList.toggle('preview-mobile',isMobile);
+desktopView.classList.toggle('active',!isMobile);
+mobileView.classList.toggle('active',isMobile);
+desktopView.setAttribute('aria-pressed',String(!isMobile));
+mobileView.setAttribute('aria-pressed',String(isMobile));
+}
+
+desktopView.addEventListener('click',()=>setPreview('desktop'));
+mobileView.addEventListener('click',()=>setPreview('mobile'));
+
+/* MUSIC PLAYER */
+const song=document.getElementById('song');
+const musicBtn=document.getElementById('musicBtn');
+
+song.addEventListener('error',()=>{
+musicBtn.textContent='Song file not found — check audio folder';
+});
+
+musicBtn.addEventListener('click',async()=>{
+if(song.paused){
+try{
+await song.play();
+musicBtn.textContent='♡ Pause our song ❤️';
+}
+catch(error){
+console.error('Audio playback error:',error);
+musicBtn.textContent='Check song filename and audio format';
+}
+}
+else{
+song.pause();
+musicBtn.textContent='♡ For more love & feeling — tap to play our song ♫';
+}
+});
+</script>
+</body>
+</html>
